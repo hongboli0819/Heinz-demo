@@ -95,10 +95,10 @@ export const MobileChat: React.FC = () => {
   const markdownComponents: Components = {
     img: ({ src, alt }) => (
       <img
-        src={src}
+        src={typeof src === "string" ? src : undefined}
         alt={alt || ""}
         className="rounded-lg shadow-md max-w-[120px] inline-block mr-1.5 mb-1.5 border border-border/30 cursor-pointer active:opacity-80"
-        onClick={() => src && setPreviewImage(src)}
+        onClick={() => typeof src === "string" && setPreviewImage(src)}
       />
     )
   };

@@ -140,10 +140,10 @@ export const ChatPage: React.FC = () => {
   const markdownComponents: Components = {
     img: ({ src, alt }) => (
       <img
-        src={src}
+        src={typeof src === "string" ? src : undefined}
         alt={alt || ""}
         className="rounded-lg shadow-md max-w-[200px] inline-block mr-2 mb-2 border border-border/30 cursor-pointer hover:opacity-90 hover:scale-[1.02] transition-all"
-        onClick={() => src && setPreviewImage(src)}
+        onClick={() => typeof src === "string" && setPreviewImage(src)}
       />
     )
   };

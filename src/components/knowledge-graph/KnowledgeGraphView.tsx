@@ -180,7 +180,8 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   selectedTagId,
   onPreview,
 }) => {
-  const graphRef = useRef<ForceGraphMethods | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graphRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [dimensions, setDimensions] = useState({ width: 800, height: 600 });
   const [hoveredNode, setHoveredNode] = useState<GraphNode | null>(null);
@@ -567,8 +568,8 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
   // 图片加载完成后强制重新渲染
   useEffect(() => {
     if (graphRef.current && imageLoadCount > 0) {
-      // 触发重新渲染
-      graphRef.current.refresh();
+      // 触发重新渲染 - 使用 d3ReheatSimulation 或轻微调整来刷新画布
+      graphRef.current.d3ReheatSimulation();
     }
   }, [imageLoadCount, loadedImages.size]);
 
@@ -637,14 +638,14 @@ export const KnowledgeGraphView: React.FC<KnowledgeGraphViewProps> = ({
         graphData={graphData}
         nodeId="id"
         nodeLabel=""
-        nodeCanvasObject={nodeCanvasObject}
+        nodeCanvasObject={nodeCanvasObject as any}
         nodeCanvasObjectMode={() => "replace"}
-        nodePointerAreaPaint={nodePointerAreaPaint}
-        linkColor={(link: GraphLink) => link.color}
-        linkWidth={(link: GraphLink) => link.color.includes("150, 150, 150") ? 0.8 : 1.5}
+        nodePointerAreaPaint={nodePointerAreaPaint as any}
+        linkColor={(link: any) => link.color}
+        linkWidth={(link: any) => link.color.includes("150, 150, 150") ? 0.8 : 1.5}
         linkCurvature={0.15}
-        onNodeClick={handleNodeClick}
-        onNodeHover={(node) => setHoveredNode(node as GraphNode | null)}
+        onNodeClick={handleNodeClick as any}
+        onNodeHover={(node: any) => setHoveredNode(node as GraphNode | null)}
         cooldownTicks={150}
         d3AlphaDecay={0.015}
         d3VelocityDecay={0.25}
