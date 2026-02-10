@@ -52,7 +52,7 @@ export async function getMaterials(): Promise<MaterialData[]> {
     },
   });
 
-  return materials.map((m) => ({
+  return materials.map((m: typeof materials[number]) => ({
     id: m.id,
     name: m.name,
     type: m.type,
@@ -60,7 +60,7 @@ export async function getMaterials(): Promise<MaterialData[]> {
     key: m.key,
     url: m.url,
     createdAt: m.createdAt,
-    tagIds: m.tags.map((t) => t.tagId),
+    tagIds: m.tags.map((t: { tagId: string }) => t.tagId),
   }));
 }
 
