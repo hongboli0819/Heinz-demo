@@ -120,7 +120,7 @@ export async function uploadMaterialAction(
         key: material.key,
         url: material.url,
         createdAt: material.createdAt,
-        tagIds: material.tags.map((t) => t.tagId),
+        tagIds: material.tags.map((t: { tagId: string }) => t.tagId),
       },
     };
   } catch (error) {
@@ -185,7 +185,7 @@ export async function uploadMaterialsAction(
         key: material.key,
         url: material.url,
         createdAt: material.createdAt,
-        tagIds: material.tags.map((t) => t.tagId),
+        tagIds: material.tags.map((t: { tagId: string }) => t.tagId),
       });
     } catch (error) {
       console.error(`[uploadMaterialsAction] Failed: ${file.name}`, error);
@@ -397,7 +397,7 @@ export async function confirmUploadAction(
         key: material.key,
         url: material.url,
         createdAt: material.createdAt,
-        tagIds: material.tags.map((t) => t.tagId),
+        tagIds: material.tags.map((t: { tagId: string }) => t.tagId),
       },
     };
   } catch (error) {
